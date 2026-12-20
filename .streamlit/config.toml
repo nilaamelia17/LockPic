@@ -1,0 +1,11 @@
+# Warna dasar aplikasi. Ubah di sini untuk ganti tema (simpan, lalu refresh halaman).
+[theme]
+base = "dark"
+primaryColor = "#6EA8FE"
+backgroundColor = "#0B1B33"
+secondaryBackgroundColor = "#12284A"
+textColor = "#E8EEF8"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
