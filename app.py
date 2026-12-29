@@ -18,7 +18,7 @@ PALET = {
     "latar-2": "#0F2A4D",       # gradien latar, bawah
     "kartu": "#12284A",         # warna kartu
     "kartu-garis": "#1F3A63",   # garis tepi kartu
-    "aksen": "#6EA8FE",         # tombol, garis putus-putus, judul "Pic"
+    "aksen": "#6EA8FE",         # tombol, garis area unggah, judul "Pic"
     "aksen-teks": "#0B1B33",    # warna tulisan di atas tombol aksen
     "teks": "#E8EEF8",
     "teks-redup": "#9FB3D1",
@@ -41,7 +41,8 @@ CSS = """<style>
 .lp-sub{font-size:1.1rem;color:var(--teks-redup)}
 
 /* kartu */
-.st-key-kartu_kunci,.st-key-kartu_buka{background:var(--kartu);border:1px solid var(--kartu-garis);border-radius:24px;padding:1.6rem 1.8rem}
+.st-key-kartu_kunci,.st-key-kartu_buka{background:var(--kartu);border:1.5px solid var(--kartu-garis);border-radius:24px;padding:1.6rem 1.8rem;transition:box-shadow .3s,border-color .3s}
+.st-key-kartu_kunci:hover,.st-key-kartu_buka:hover{border-color:var(--aksen);box-shadow:0 0 50px rgba(110,168,254,.35)}
 .lp-kepala{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
 .lp-ikon{font-size:1.8rem;width:3.4rem;height:3.4rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--kartu-garis);border-radius:14px}
 .lp-k-judul{font-size:1.5rem;font-weight:700;color:var(--teks)}
@@ -55,14 +56,16 @@ button[kind="primary"],[data-testid="stBaseButton-primary"]{background:var(--aks
 button[kind="primary"] p,[data-testid="stBaseButton-primary"] p{color:var(--aksen-teks)}
 [data-testid="stDownloadButton"] button{border:1px solid var(--aksen);border-radius:12px}
 
-/* area unggah (teks bawaan Streamlit berbahasa Inggris, diganti lewat CSS.
-   Jika tampilannya aneh di versi Streamlit lain, hapus blok 'area unggah' ini) */
-[data-testid="stFileUploaderDropzone"]{background:transparent;border:1.5px dashed var(--aksen);border-radius:18px;padding:2rem 1rem;flex-direction:column;justify-content:center;gap:.8rem;text-align:center}
+/* area unggah */
+[data-testid="stFileUploaderDropzone"]{background:transparent;border:1.5px solid var(--aksen);border-radius:18px;padding:2rem 1rem;flex-direction:column;justify-content:center;align-items:center;gap:.8rem;text-align:center}
+[data-testid="stFileUploaderDropzone"]>span{display:flex;justify-content:center;width:100%;margin:0}
+[data-testid="stFileUploaderDropzoneInstructions"]{margin:0;justify-content:center}
 [data-testid="stFileUploaderDropzoneInstructions"] span,[data-testid="stFileUploaderDropzoneInstructions"] small{display:none}
 [data-testid="stFileUploaderDropzoneInstructions"]::before{content:"Tarik dan lepas file di sini";font-weight:600;color:var(--teks)}
 .st-key-up_vault [data-testid="stFileUploaderDropzoneInstructions"]::before{content:"Tarik dan lepas file .vault di sini"}
 [data-testid="stFileUploaderDropzone"] button{font-size:0;background:var(--aksen);border:none;border-radius:10px}
-[data-testid="stFileUploaderDropzone"] button::after{content:"Pilih File";font-size:.95rem;font-weight:600;color:var(--aksen-teks)}
+[data-testid="stFileUploaderDropzone"] button *{color:var(--aksen-teks)}
+[data-testid="stFileUploaderDropzone"] button::after{content:"File";margin-left:.3rem;font-size:.95rem;font-weight:600;color:var(--aksen-teks)}
 </style>"""
 
 LOGO = ('<svg width="{u}" height="{u}" viewBox="0 0 64 64" fill="none">'
@@ -85,6 +88,14 @@ FITUR = ('<div class="lp-fitur">'
          '<div><b>CLAHE</b><span>Perbaikan Kontras</span></div>'
          '<div><b>Kompresi</b><span>Ela Codec</span></div>'
          '<div><b>Enkripsi</b><span>Ela Cipher</span></div></div>')
+
+# Ikon gembok kartu: bentuk dan warnanya sama, hanya lengkungan atasnya yang beda.
+_GEMBOK = ('<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E8EEF8" '
+           'stroke-width="2.2" stroke-linecap="round">'
+           '<rect x="5" y="11" width="14" height="10" rx="2" fill="#E8EEF8"/>'
+           '<path d="{}"/></svg>')
+IKON_KUNCI = _GEMBOK.format("M8 11V7a4 4 0 0 1 8 0v4")
+IKON_BUKA = _GEMBOK.format("M8 11V7a4 4 0 0 1 7.5-2")
 
 st.markdown(CSS.replace("__VARS__", "".join(f"--{k}:{v};" for k, v in PALET.items())),
             unsafe_allow_html=True)
@@ -111,7 +122,7 @@ def kepala_kartu(ikon: str, judul: str, deskripsi: str) -> None:
 
 # ------------------------------------------------------------ kartu KUNCI
 def tampilkan_kunci() -> None:
-    kepala_kartu("🔒", "Kunci Foto", "Perbaiki kualitas, kompres, dan amankan foto dokumen Anda.")
+    kepala_kartu(IKON_KUNCI, "Kunci Foto", "Perbaiki kualitas, kompres, dan amankan foto dokumen Anda.")
 
     sumber = st.radio("Sumber foto", ["Unggah berkas", "Kamera"], horizontal=True,
                       label_visibility="collapsed")
@@ -205,7 +216,7 @@ def tampilkan_kunci() -> None:
 
 # ------------------------------------------------------------ kartu BUKA
 def tampilkan_buka() -> None:
-    kepala_kartu("🔓", "Buka Foto", "Dekripsi file .vault Anda dengan kata sandi.")
+    kepala_kartu(IKON_BUKA, "Buka Foto", "Dekripsi file .vault Anda dengan kata sandi.")
 
     bv = st.file_uploader("Berkas .vault", type=["vault"], key="up_vault",
                           label_visibility="collapsed")
