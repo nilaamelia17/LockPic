@@ -49,7 +49,7 @@ CSS = """<style>
 .lp-ikon{font-size:1.8rem;width:3.4rem;height:3.4rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--kartu-garis);border-radius:14px}
 .lp-k-judul{font-size:1.5rem;font-weight:700;color:var(--teks)}
 .lp-k-desk{font-size:.95rem;color:var(--teks-redup)}
-.lp-fitur{display:flex;justify-content:space-between;gap:1rem;margin-top:1rem;color:var(--teks)}
+.lp-fitur{display:flex;justify-content:space-between;gap:1rem;margin-top:1rem;margin-bottom:1rem;color:var(--teks)}
 .lp-fitur div{display:flex;flex-direction:column}
 .lp-fitur span{font-size:.8rem;color:var(--teks-redup)}
 
