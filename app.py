@@ -68,6 +68,18 @@ button[kind="primary"] p,[data-testid="stBaseButton-primary"] p{color:var(--akse
 [data-testid="stFileUploaderDropzone"] button{font-size:0;background:var(--aksen);border:none;border-radius:10px}
 [data-testid="stFileUploaderDropzone"] button *{color:var(--aksen-teks)}
 [data-testid="stFileUploaderDropzone"] button::after{content:"File";margin-left:.3rem;font-size:.95rem;font-weight:600;color:var(--aksen-teks)}
+
+/* layar HP */
+@media (max-width:640px){
+  .block-container{padding-top:3rem}
+  .lp-bar{flex-direction:column;gap:.4rem;margin-bottom:1rem}
+  .lp-tag{font-size:.75rem;white-space:nowrap;text-align:center}
+  .lp-hero{flex-direction:column;gap:.8rem;text-align:center}
+  .lp-judul{font-size:2.6rem}
+  .lp-sub{font-size:.95rem}
+  .st-key-kartu_kunci,.st-key-kartu_buka{padding:1.2rem 1rem}
+  .lp-fitur{flex-wrap:wrap}
+}
 </style>"""
 
 LOGO = ('<svg width="{u}" height="{u}" viewBox="0 0 64 64" fill="none">'
