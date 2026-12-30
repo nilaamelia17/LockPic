@@ -25,6 +25,7 @@ PALET = {
 }
 
 CSS = """<style>
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Berkshire+Swash&family=Changa+One:ital@0;1&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Limelight&family=Quicksand:wght@300..700&family=Saira:ital,wght@0,100..900;1,100..900&family=Valley+Sans:ital,wght@0,100..900;1,100..900&display=swap');
 :root{__VARS__}
 .stApp{background:linear-gradient(160deg,var(--latar-1),var(--latar-2));color:var(--teks)}
 [data-testid="stHeader"]{background:transparent}
@@ -38,11 +39,12 @@ CSS = """<style>
 .lp-hero{display:flex;justify-content:center;align-items:center;gap:2rem;margin:1rem 0 2rem}
 .lp-judul{font-size:4rem;font-weight:800;line-height:1.05;color:var(--teks)}
 .lp-judul span{color:var(--aksen)}
+.lp-judul,.lp-logo{font-family:'Limelight',serif;font-weight:400}
 .lp-sub{font-size:1.1rem;color:var(--teks-redup)}
 
 /* kartu */
-.st-key-kartu_kunci,.st-key-kartu_buka{background:var(--kartu);border:1.5px solid var(--kartu-garis);border-radius:24px;padding:1.6rem 1.8rem;transition:box-shadow .3s,border-color .3s}
-.st-key-kartu_kunci:hover,.st-key-kartu_buka:hover{border-color:var(--aksen);box-shadow:0 0 50px rgba(110,168,254,.35)}
+.st-key-kartu_kunci,.st-key-kartu_buka{background:var(--kartu);border:1px solid var(--kartu-garis);border-top-color:#3A5C91;border-radius:24px;padding:1.6rem 1.8rem;box-shadow:0 6px 0 #081428,0 16px 32px rgba(0,0,0,.45);transition:transform .2s,box-shadow .2s}
+.st-key-kartu_kunci:hover,.st-key-kartu_buka:hover{transform:translateY(-4px);border-color:var(--aksen);box-shadow:0 10px 0 #081428,0 0 50px rgba(110,168,254,.35)}
 .lp-kepala{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
 .lp-ikon{font-size:1.8rem;width:3.4rem;height:3.4rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--kartu-garis);border-radius:14px}
 .lp-k-judul{font-size:1.5rem;font-weight:700;color:var(--teks)}
@@ -78,7 +80,7 @@ LOGO = ('<svg width="{u}" height="{u}" viewBox="0 0 64 64" fill="none">'
 
 HERO = (
     '<div class="lp-bar"><div class="lp-logo">' + LOGO.format(u=34) + 'LockPic</div>'
-    '<div class="lp-tag">🛡️ Simpan • Enkripsi • Bagikan dengan Aman</div></div>'
+    '<div class="lp-tag">❗ Simpan • Enkripsi • Bagikan dengan Aman</div></div>'
     '<div class="lp-hero">' + LOGO.format(u=110) +
     '<div><div class="lp-judul">Lock<span>Pic</span></div>'
     '<div class="lp-sub">Brankas Foto Dokumen Pribadi yang Ringan dan Aman</div></div></div>'
